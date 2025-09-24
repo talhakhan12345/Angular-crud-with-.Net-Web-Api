@@ -1,0 +1,87 @@
+<div class="container-fluid">
+  <div class="row p-2 bg-info">
+    <div class="col-6">
+      <h3>Employee List</h3>
+    </div>
+    <div class="col-6 text-end">
+      <button class="btn btn-warning" (click)="openAddModal()" data-bs-toggle="modal" data-bs-target="#exampleModal">Add Employee</button>
+    </div>
+  </div>
+
+  <table class="table table-bordered table-striped mt-3">
+    <thead class="table-dark">
+      <tr>
+        <th>Id</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Password</th>
+        <th>Salary</th>
+        <th>Age</th> 
+        <th class="text-center">Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let data of Studentdata">
+        <td>{{data.emp_id}}</td>
+        <td>{{data.emp_name}}</td>
+        <td>{{data.emp_email}}</td>
+        <td>{{data.emp_pwd}}</td>
+        <td>{{data.emp_salary}}</td>
+        <td>{{data.emp_age}}</td>
+        <td class="text-center">
+          <button (click)="openEditModal(data)"  data-bs-toggle="modal" data-bs-target="#exampleModal" class="btn btn-primary">Edit</button>&nbsp;
+          <button (click)="Delete(data.emp_id)" class="btn btn-danger">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Modal -->
+  <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg"> <!-- large modal for space -->
+      <div class="modal-content">
+        <div class="modal-header bg-primary text-white">
+          <h5 class="modal-title" id="exampleModalLabel">{{modalTitle}}</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <div class="modal-body">
+      <form [formGroup]="userform" (ngSubmit)="onsubmit()">
+  <div class="row g-3">
+  
+    <div class="col-md-6">
+      <label for="empName" class="form-label">Name</label>
+      <input type="text" required id="empName" class="form-control" formControlName="emp_name" placeholder="Enter employee name" />
+    </div>
+
+    <div class="col-md-6">
+      <label for="empEmail" class="form-label">Email</label>
+      <input type="email" id="empEmail" class="form-control" formControlName="emp_email" placeholder="Enter email address" />
+    </div>
+
+    <div class="col-md-6">
+      <label for="empPassword" class="form-label">Password</label>
+      <input type="password" id="empPassword" class="form-control" formControlName="emp_pwd" placeholder="Create password" />
+    </div>
+
+    <div class="col-md-6">
+      <label for="empSalary" class="form-label">Salary</label>
+      <input type="number" id="empSalary" class="form-control" formControlName="emp_salary" placeholder="Enter your salary" />
+    </div>
+
+    <div class="col-md-6">
+      <label for="empAge" class="form-label">Age</label>
+      <input type="number" id="empAge" class="form-control" formControlName="emp_age" placeholder="Enter age (18+)" />
+    </div>
+  </div>
+
+  <div class="mt-4 text-end">
+    <button type="submit" class="btn btn-success">{{buttonText}}</button>
+    <button type="button" class="btn btn-secondary ms-2" data-bs-dismiss="modal">Cancel</button>
+  </div>
+</form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
